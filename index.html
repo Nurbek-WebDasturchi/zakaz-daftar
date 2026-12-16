@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uz" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zakaz daftari</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container wrap">
+  <header>
+    <h1><i class="bi bi-journal-check"></i> Zakaz daftari</h1>
+    <button type="button" id="theme" class="b"></button>
+  </header>
+
+  <nav>
+    <button type="button" class="tab" data-tab="notes"><i class="bi bi-sticky-fill"></i><span>Eslatmalar</span></button>
+    <button type="button" class="tab" data-tab="active"><i class="bi bi-alarm-fill"></i><span>Deadlaynlar</span><b data-count="active"></b></button>
+    <button type="button" class="tab add active" data-tab="add"><i class="bi bi-plus-lg"></i><span>Qo‘shish</span></button>
+    <button type="button" class="tab" data-tab="done"><i class="bi bi-check-circle-fill"></i><span>Topshirilgan</span><b data-count="done"></b></button>
+    <button type="button" class="tab" data-tab="failed"><i class="bi bi-x-circle-fill"></i><span>Topshirilmagan</span><b data-count="failed"></b></button>
+  </nav>
+
+  <section id="orders">
+    <form id="orderForm" class="panel row g-3">
+      <label class="col-12 md:col-6">Zakaz nomi<input name="title" required></label>
+      <label class="col-12 md:col-6">Xizmat turi<input name="service" required list="services" placeholder="Masalan: veb-sayt"></label>
+      <label class="col-12 md:col-6">Summa (so‘m)<input name="amount" type="number" min="0" required></label>
+      <label class="col-12 md:col-6">Deadline<input name="deadline" type="datetime-local" required></label>
+      <datalist id="services"></datalist>
+      <div class="col-12 actions">
+        <button class="b primary" id="saveBtn"><i class="bi bi-plus-lg"></i> Zakaz qo‘shish</button>
+        <button type="button" class="b" id="cancelEdit" hidden>Bekor qilish</button>
+      </div>
+    </form>
+    <div id="list" hidden></div>
+  </section>
+
+  <section id="notes" hidden>
+    <form id="noteForm" class="panel">
+      <label>Yangi eslatma<textarea name="text" rows="3" required placeholder="Nimani unutmaslik kerak?"></textarea></label>
+      <div class="actions"><button class="b primary"><i class="bi bi-save"></i> Eslatma saqlash</button></div>
+    </form>
+    <div id="noteList" class="notes"></div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
